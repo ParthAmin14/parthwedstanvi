@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parth weds Tanvi | શુભ વિવાહ નિમંત્રણ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Noto+Serif+Gujarati:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #14030a;
+      --ink: #1c0610;
+      --wine: #5a0f24;
+      --wine2: #83183a;
+      --wine-deep: #360715;
+      --gold: #e8c368;
+      --gold2: #b8892f;
+      --gold-soft: #f5df9c;
+      --cream: #fff6e6;
+      --ivory: #fdf2de;
+      --blush: #f7dcd6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; background: var(--bg-outer); }
+
+    body {
+      font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(131, 24, 58, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(232, 195, 104, 0.14), transparent 45%),
+        var(--bg-outer);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; }
+
+    body.lang-en {
+      font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', Georgia, serif;
+    }
+
+    /* Fixed canvas layers */
+    #fx, #gold {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #fx { z-index: 40; }
+    #gold { z-index: 45; }
+
+    /* Top scroll progress bar */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold2), var(--gold), #ff9bb5, var(--gold));
+      z-index: 90;
+      box-shadow: 0 0 10px rgba(232, 195, 104, 0.7);
+      transition: width 0.1s linear;
+    }
+
+    /* Language Toggle Pill */
+    #lang-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 85;
+      display: flex;
+      background: rgba(28, 6, 16, 0.85);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    #lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--gold-soft);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    #lang-toggle button.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--wine-deep);
+    }
+
+    /* Floating controls (bottom) */
+    #music-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 85;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--wine2), var(--wine-deep));
+      color: var(--gold);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease;
+    }
+    #music-btn:active { transform: scale(0.92); }
+    #music-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 195, 104, 0.5);
+      animation: ringPulse 2.2s infinite;
+    }
+    #music-btn.muted::after { animation: none; opacity: 0.2; }
+
+    /* Now Playing song pill */
+    #now-playing {
+      position: fixed;
+      bottom: 24px;
+      right: 74px;
+      z-index: 84;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 195, 104, 0.7);
+      background: rgba(28, 6, 16, 0.88);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateX(10px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #now-playing.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.25s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.5s; }
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 11px; }
+    }
+
+    #autoplay-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 16px;
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid var(--gold);
+      background: rgba(54, 7, 21, 0.9);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+    #autoplay-btn.playing {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--wine-deep);
+    }
+
+    /* Main centered card */
+    .invite-shell {
+      position: relative;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--wine-deep);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(232, 195, 104, 0.25);
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       OPENING ROYAL DOUBLE-DOOR GATE
+       ============================================= */
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-outer);
+      transition: opacity 0.9s ease 0.7s, visibility 0.9s ease 0.7s;
+    }
+    #gate.open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #7b1434, #330614 80%);
+      border-left: 1px solid rgba(232, 195, 104, 0.35);
+      border-right: 1px solid rgba(232, 195, 104, 0.35);
+    }
+    .gate-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(180deg, #4b0b1f 0%, #6d122f 50%, #3d0818 100%);
+      border-color: var(--gold);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: 110px 14px 100px;
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.5);
+    }
+    .gate-door.left {
+      left: 0;
+      border-right: 2px solid var(--gold);
+      transform-origin: left center;
+    }
+    .gate-door.right {
+      right: 0;
+      border-left: 2px solid var(--gold);
+      transform-origin: right center;
+    }
+    #gate.open .gate-door.left { transform: perspective(1200px) rotateY(-102deg) translateX(-18%); }
+    #gate.open .gate-door.right { transform: perspective(1200px) rotateY(102deg) translateX(18%); }
+
+    .door-panel {
+      flex: 1;
+      border: 1.5px solid rgba(232, 195, 104, 0.55);
+      border-radius: 10px;
+      background: radial-gradient(circle at center, rgba(232, 195, 104, 0.08), transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .door-panel::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(232, 195, 104, 0.35);
+      border-radius: 6px;
+    }
+    .door-panel svg { width: 52%; height: auto; opacity: 0.72; }
+
+    .gate-lanterns {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .lantern {
+      width: 34px;
+      transform-origin: top center;
+      animation: swing 3.4s ease-in-out infinite alternate;
+    }
+    .lantern:nth-child(2) { animation-duration: 2.9s; margin-top: 12px; }
+    .lantern:nth-child(3) { animation-duration: 3.1s; margin-top: 12px; }
+    .lantern:nth-child(4) { animation-duration: 3.6s; }
+
+    .gate-header {
+      position: absolute;
+      top: 52px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 6;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #gate.open .gate-header,
+    #gate.open .gate-center,
+    #gate.open .gate-cta { opacity: 0; }
+
+    .gate-invoke {
+      font-size: 13px;
+      color: var(--gold-soft);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .gate-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--gold);
+      line-height: 1.1;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .gate-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffdf7, #f5e2bd);
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 0 6px rgba(90, 15, 36, 0.9), 0 0 0 8px var(--gold2), 0 12px 35px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.4s ease;
+    }
+    .gate-center:hover { transform: translate(-50%, -50%) scale(1.05); }
+    .gate-center::before,
+    .gate-center::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 195, 104, 0.65);
+      animation: ringPulse 2.4s infinite;
+    }
+    .gate-center::after { inset: -24px; animation-delay: 0.9s; }
+    .seal-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: var(--wine);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .seal-sub {
+      font-family: 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--wine2);
+      margin-top: 4px;
+    }
+
+    .gate-cta {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 8;
+      transition: opacity 0.4s ease;
+    }
+    .btn-gold-shimmer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid #fff3c4;
+      background: linear-gradient(120deg, var(--gold2) 0%, var(--gold) 35%, #fff0b8 50%, var(--gold) 65%, var(--gold2) 100%);
+      background-size: 220% auto;
+      color: var(--wine-deep);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(232, 195, 104, 0.35);
+      animation: shimmer 3.2s linear infinite;
+      transition: transform 0.2s ease;
+    }
+    .btn-gold-shimmer:active { transform: scale(0.95); }
+
+    /* =============================================
+       SECTIONS: NIGHT vs IVORY
+       ============================================= */
+    section {
+      position: relative;
+      padding: 58px 20px;
+      overflow: hidden;
+    }
+    .night {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(163, 32, 74, 0.48), transparent 60%),
+        linear-gradient(180deg, #420819 0%, #5a0f24 48%, #360715 100%);
+      color: var(--cream);
+      border-top: 1px solid rgba(232, 195, 104, 0.35);
+      border-bottom: 1px solid rgba(232, 195, 104, 0.35);
+    }
+    .ivory {
+      background:
+        radial-gradient(circle at 50% 10%, #fffdf8, var(--cream) 55%, #f6e7cf 100%);
+      color: var(--ink);
+    }
+
+    /* Decorative Toran garland on ivory sections */
+    .toran {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Sunburst rays */
+    .sunburst {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      width: 680px;
+      height: 680px;
+      transform: translateX(-50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(232, 195, 104, 0.09) 0deg 6deg,
+        transparent 6deg 15deg
+      );
+      border-radius: 50%;
+      animation: spinSlow 60s linear infinite;
+      pointer-events: none;
+    }
+    .mandala-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 390px;
+      height: 390px;
+      transform: translate(-50%, -50%);
+      opacity: 0.1;
+      pointer-events: none;
+      animation: spinSlow 95s linear infinite reverse;
+    }
+
+    /* Section Headings */
+    .eyebrow {
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .night .eyebrow { color: var(--gold-soft); }
+    .ivory .eyebrow { color: var(--wine2); }
+
+    .sec-title {
+      font-family: 'Great Vibes', 'Noto Serif Gujarati', cursive;
+      font-size: 40px;
+      line-height: 1.18;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    body.lang-gu .sec-title {
+      font-family: 'Noto Serif Gujarati', serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .night .sec-title { color: var(--gold); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+    .ivory .sec-title { color: var(--wine); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(4px);
+      transition: opacity 0.75s ease, transform 0.75s ease, filter 0.75s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* =============================================
+       1. HERO SECTION
+       ============================================= */
+    #hero {
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 68px 20px 56px;
+    }
+    .hero-invoke {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .bansuri-wrap {
+      width: 240px;
+      margin: 4px auto 14px;
+      position: relative;
+      z-index: 2;
+      animation: bob 4s ease-in-out infinite;
+    }
+    .hero-together {
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 246, 230, 0.85);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+    .couple-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 62px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff4c6 0%, var(--gold) 50%, #c69130 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+      position: relative;
+      z-index: 2;
+    }
+    body.lang-gu .couple-name {
+      font-family: 'Noto Serif Gujarati', serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+    .couple-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: var(--gold-soft);
+      margin: 4px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .parent-line {
+      font-size: 13px;
+      color: rgba(255, 246, 230, 0.88);
+      line-height: 1.5;
+      margin-top: 2px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-date-pill {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(28, 6, 16, 0.5);
+      color: var(--gold);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      position: relative;
+      z-index: 2;
+    }
+    .scroll-hint {
+      margin-top: 26px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(255, 246, 230, 0.65);
+      animation: bob 2.2s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =============================================
+       2. SAVE THE DATE + SCRATCH CARD + COUNTDOWN
+       ============================================= */
+    #date {
+      text-align: center;
+      padding-top: 72px;
+    }
+    .scratch-arch {
+      position: relative;
+      width: 264px;
+      height: 290px;
+      margin: 10px auto 12px;
+      border-radius: 140px 140px 18px 18px;
+      border: 3px solid var(--gold2);
+      box-shadow: 0 12px 30px rgba(90, 15, 36, 0.2), inset 0 0 0 4px var(--cream);
+      overflow: hidden;
+      background: linear-gradient(180deg, #6e1330 0%, #4b0b1f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      padding: 24px 16px;
+      user-select: none;
+    }
+    .scratch-arch .sc-day {
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+    }
+    .scratch-arch .sc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+    .scratch-arch .sc-month {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .scratch-arch .sc-detail {
+      font-size: 12.5px;
+      color: var(--blush);
+      line-height: 1.5;
+    }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+    #scratch-canvas.revealed { opacity: 0; pointer-events: none; }
+
+    .reveal-link {
+      background: none;
+      border: none;
+      color: var(--wine2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    /* Countdown tiles */
+    .countdown-label {
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--wine);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      max-width: 360px;
+      margin: 0 auto 24px;
+    }
+    .cd-tile {
+      background: linear-gradient(180deg, var(--wine2), var(--wine-deep));
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 4px 10px;
+      box-shadow: 0 8px 18px rgba(54, 7, 21, 0.28);
+      text-align: center;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1;
+      display: block;
+    }
+    .cd-unit {
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .btn-wine {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--wine2), var(--wine-deep));
+      color: var(--cream);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(90, 15, 36, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-wine:active { transform: scale(0.95); }
+
+    /* =============================================
+       3. HETNA TEDA (LOVING INVITATION)
+       ============================================= */
+    .hetna-card {
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 8px;
+      background: rgba(28, 6, 16, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .hetna-inner {
+      border: 1px solid rgba(232, 195, 104, 0.65);
+      border-radius: 12px;
+      padding: 28px 18px;
+      text-align: center;
+    }
+    .hetna-text {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .hetna-sign {
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       4. EVENTS SCHEDULE & TIMELINE
+       ============================================= */
+    #events { padding-top: 72px; }
+    .day-tabs {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 24px;
+      background: rgba(255, 246, 230, 0.92);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 137, 47, 0.45);
+      width: fit-content;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(90, 15, 36, 0.14);
+    }
+    .day-tab {
+      border: none;
+      background: transparent;
+      color: var(--wine);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .day-tab.active {
+      background: linear-gradient(135deg, var(--wine2), var(--wine-deep));
+      color: var(--gold-soft);
+    }
+
+    .day-header {
+      text-align: center;
+      margin: 12px 0 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(90, 15, 36, 0.07);
+      border: 1px dashed rgba(184, 137, 47, 0.65);
+    }
+    .day-header h3 {
+      color: var(--wine);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .day-header p {
+      color: var(--wine2);
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--gold2), var(--wine2), var(--gold2));
+      border-radius: 2px;
+    }
+    .event-card {
+      position: relative;
+      background: #fffdf8;
+      border: 1.5px solid var(--gold2);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(90, 15, 36, 0.1);
+    }
+    .event-card::before {
+      content: '';
+      position: absolute;
+      left: -25px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      background: var(--wine);
+      border: 2px solid var(--gold);
+      transform: rotate(45deg);
+      z-index: 2;
+    }
+    .event-banner {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .ev-maroon { background: linear-gradient(135deg, #6f122e, #9c2448); }
+    .ev-gold   { background: linear-gradient(135deg, #a86c08, #d99b1c); }
+    .ev-amber  { background: linear-gradient(135deg, #8f3b0c, #c9621a); }
+    .ev-green  { background: linear-gradient(135deg, #0f5438, #1e7d57); }
+    .ev-purple { background: linear-gradient(135deg, #4b1d59, #77328c); }
+    .ev-teal   { background: linear-gradient(135deg, #164f5e, #24788c); }
+    .ev-crimson{ background: linear-gradient(135deg, #7a0f1f, #b51f37); }
+
+    .ev-icon { font-size: 26px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+    .ev-time-pill {
+      background: rgba(20, 3, 10, 0.65);
+      border: 1px solid rgba(255, 243, 196, 0.65);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .event-body {
+      padding: 14px 16px 16px;
+    }
+    .event-body h4 {
+      font-size: 19px;
+      color: var(--wine);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .event-venue {
+      font-size: 13px;
+      font-weight: 600;
+      color: #4a1e2b;
+      margin-bottom: 4px;
+    }
+    .event-addr {
+      font-size: 12px;
+      color: #6b4852;
+      line-height: 1.5;
+    }
+    .ev-dir-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--gold2), var(--gold));
+      color: var(--wine-deep);
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.4px;
+    }
+
+    .divider-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      font-size: 24px;
+      margin: 22px 0 18px;
+      opacity: 0.9;
+    }
+    .divider-strip::before,
+    .divider-strip::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+    }
+
+    /* =============================================
+       5. GRAND SHUBH VIVAH HIGHLIGHT
+       ============================================= */
+    #vivah { text-align: center; padding: 66px 20px; }
+    .mandap-svg {
+      width: 190px;
+      margin: 6px auto 14px;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .diya-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 22px;
+      position: relative;
+      z-index: 2;
+    }
+    .diya {
+      font-size: 24px;
+      animation: flicker 1.4s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 8px rgba(255, 190, 60, 0.8));
+    }
+    .diya:nth-child(2n) { animation-delay: 0.4s; }
+    .diya:nth-child(3n) { animation-delay: 0.7s; }
+
+    .vivah-card {
+      position: relative;
+      z-index: 2;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      background: rgba(28, 6, 16, 0.65);
+      padding: 24px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .vivah-card h3 {
+      font-size: 26px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .vivah-meta {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* Sky lanterns inside vivah/finale */
+    .sky-lantern {
+      position: absolute;
+      font-size: 18px;
+      opacity: 0.55;
+      animation: riseUp 11s linear infinite;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       6. FAMILY CARDS (DARSHANABHILASHI, SNEHADHIN, TAHUNKO)
+       ============================================= */
+    #family { padding-top: 72px; }
+    .family-block {
+      background: #fffdf8;
+      border: 1.5px solid var(--gold2);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(90, 15, 36, 0.08);
+      text-align: center;
+    }
+    .family-block h3 {
+      font-size: 18px;
+      color: var(--wine);
+      font-weight: 700;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(184, 137, 47, 0.6);
+    }
+    .name-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 14px;
+      color: #3a1420;
+      line-height: 1.55;
+    }
+    .tahunko-card {
+      background: linear-gradient(135deg, #fff5dc, #fcead2);
+      border: 2px solid var(--gold2);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+    }
+    .tahunko-card h3 {
+      font-size: 18px;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+    .tahunko-poem {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #461726;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .tahunko-kids {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--wine2);
+    }
+
+    /* =============================================
+       7. VENUES
+       ============================================= */
+    .venue-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: rgba(28, 6, 16, 0.62);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .venue-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .venue-pin {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(232, 195, 104, 0.16);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .venue-info h4 {
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .venue-info p {
+      font-size: 13px;
+      color: rgba(255, 246, 230, 0.86);
+      line-height: 1.55;
+    }
+    .venue-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .v-btn {
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-family: 'Montserrat', 'Noto Serif Gujarati', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .v-btn:active { transform: scale(0.95); }
+    .v-btn.primary {
+      background: linear-gradient(120deg, var(--gold2), var(--gold));
+      color: var(--wine-deep);
+      border: none;
+    }
+    .v-btn.outline {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+    }
+
+    /* =============================================
+       8. FINALE & BLESSINGS
+       ============================================= */
+    #finale {
+      text-align: center;
+      padding: 64px 20px 96px;
+    }
+    .hosts-box {
+      border: 1px solid rgba(232, 195, 104, 0.55);
+      border-radius: 16px;
+      background: rgba(28, 6, 16, 0.45);
+      padding: 20px 14px;
+      margin: 18px 0 24px;
+      line-height: 1.85;
+      font-size: 14px;
+    }
+    .phone-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+    }
+    .footer-credit {
+      margin-top: 26px;
+      font-size: 11.5px;
+      color: rgba(255, 246, 230, 0.55);
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(28, 6, 16, 0.94);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-soft);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Keyframes */
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes swing {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+    @keyframes spinSlow {
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes flicker {
+      from { transform: scale(0.95) rotate(-2deg); opacity: 0.85; }
+      to { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    }
+    @keyframes riseUp {
+      0% { transform: translateY(220px) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-340px) translateX(24px); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="locked lang-gu">
+
+  <!-- Full-screen effects canvases -->
+  <canvas id="fx"></canvas>
+  <canvas id="gold"></canvas>
+
+  <!-- Scroll Progress -->
+  <div id="progress"></div>
+
+  <!-- Language Toggle -->
+  <div id="lang-toggle" role="group" aria-label="Language switch">
+    <button id="btn-gu" class="active" type="button">ગુજરાતી</button>
+    <button id="btn-en" type="button">English</button>
+  </div>
+
+  <!-- Auto-Play Video Mode Button -->
+  <button id="autoplay-btn" type="button" aria-label="Auto-play invitation">
+    <span id="autoplay-icon">▶</span>
+    <span data-gu="ઓટો-પ્લે વિડિઓ" data-en="PLAY INVITE">ઓટો-પ્લે વિડિઓ</span>
+  </button>
+
+  <!-- Music Toggle -->
+  <button id="music-btn" class="muted" type="button" aria-label="Toggle music">♪</button>
+
+  <!-- Now Playing Pill -->
+  <div id="now-playing" aria-hidden="true">
+    <span class="eq-bars"><span></span><span></span><span></span></span>
+    <span data-gu="આજ સજેયા" data-en="Aaj Sajeya">આજ સજેયા</span>
+  </div>
+
+  <!-- Native HTML5 Audio Player for "Aaj Sajeya" -->
+  <audio id="bg-audio" loop preload="auto" playsinline></audio>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =================================================
+       ROYAL DOUBLE-DOOR OPENING GATE
+       ================================================= -->
+  <div id="gate">
+    <div class="gate-frame">
+      <!-- Hanging Lanterns -->
+      <div class="gate-lanterns">
+        <svg class="lantern" viewBox="0 0 40 72" fill="none">
+          <line x1="20" y1="0" x2="20" y2="22" stroke="#e8c368" stroke-width="1.5"/>
+          <path d="M12 28 L20 20 L28 28 L26 52 L14 52 Z" fill="rgba(255,205,90,0.85)" stroke="#e8c368" stroke-width="1.5"/>
+          <rect x="13" y="52" width="14" height="5" rx="2" fill="#b8892f"/>
+          <line x1="20" y1="57" x2="20" y2="66" stroke="#e8c368" stroke-width="1.5"/>
+          <circle cx="20" cy="39" r="6" fill="#fff8d6" opacity="0.9"/>
+        </svg>
+        <svg class="lantern" viewBox="0 0 40 72" fill="none">
+          <line x1="20" y1="0" x2="20" y2="22" stroke="#e8c368" stroke-width="1.5"/>
+          <path d="M12 28 L20 20 L28 28 L26 52 L14 52 Z" fill="rgba(255,205,90,0.85)" stroke="#e8c368" stroke-width="1.5"/>
+          <rect x="13" y="52" width="14" height="5" rx="2" fill="#b8892f"/>
+          <circle cx="20" cy="39" r="6" fill="#fff8d6" opacity="0.9"/>
+        </svg>
+        <svg class="lantern" viewBox="0 0 40 72" fill="none">
+          <line x1="20" y1="0" x2="20" y2="22" stroke="#e8c368" stroke-width="1.5"/>
+          <path d="M12 28 L20 20 L28 28 L26 52 L14 52 Z" fill="rgba(255,205,90,0.85)" stroke="#e8c368" stroke-width="1.5"/>
+          <rect x="13" y="52" width="14" height="5" rx="2" fill="#b8892f"/>
+          <circle cx="20" cy="39" r="6" fill="#fff8d6" opacity="0.9"/>
+        </svg>
+        <svg class="lantern" viewBox="0 0 40 72" fill="none">
+          <line x1="20" y1="0" x2="20" y2="22" stroke="#e8c368" stroke-width="1.5"/>
+          <path d="M12 28 L20 20 L28 28 L26 52 L14 52 Z" fill="rgba(255,205,90,0.85)" stroke="#e8c368" stroke-width="1.5"/>
+          <rect x="13" y="52" width="14" height="5" rx="2" fill="#b8892f"/>
+          <line x1="20" y1="57" x2="20" y2="66" stroke="#e8c368" stroke-width="1.5"/>
+          <circle cx="20" cy="39" r="6" fill="#fff8d6" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div class="gate-header">
+        <div class="gate-invoke" data-gu="।। શ્રી ગણેશાય નમઃ ।।" data-en="|| Shree Ganeshay Namah ||">।। શ્રી ગણેશાય નમઃ ।।</div>
+        <div class="gate-script">Wedding Invitation</div>
+      </div>
+
+      <!-- Left Door -->
+      <div class="gate-door left">
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z"/>
+            <circle cx="50" cy="50" r="10"/>
+          </svg>
+        </div>
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 C64 34 64 66 50 84 C36 66 36 34 50 16 Z"/>
+            <path d="M16 50 C34 36 66 36 84 50 C66 64 34 64 16 50 Z"/>
+          </svg>
+        </div>
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z"/>
+            <circle cx="50" cy="50" r="10"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Door -->
+      <div class="gate-door right">
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z"/>
+            <circle cx="50" cy="50" r="10"/>
+          </svg>
+        </div>
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 C64 34 64 66 50 84 C36 66 36 34 50 16 Z"/>
+            <path d="M16 50 C34 36 66 36 84 50 C66 64 34 64 16 50 Z"/>
+          </svg>
+        </div>
+        <div class="door-panel">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e8c368" stroke-width="1.6">
+            <circle cx="50" cy="50" r="34"/>
+            <path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z"/>
+            <circle cx="50" cy="50" r="10"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Center Monogram Seal -->
+      <button id="gate-seal" class="gate-center" type="button" aria-label="Open Invitation">
+        <span class="seal-monogram">P ♥ T</span>
+        <span class="seal-sub" data-gu="પાર્થ • તન્વી" data-en="Parth • Tanvi">પાર્થ • તન્વી</span>
+      </button>
+
+      <!-- CTA Button -->
+      <div class="gate-cta">
+        <button id="open-btn" class="btn-gold-shimmer" type="button">
+          ✦ <span data-gu="ખોલવા માટે ટૅપ કરો" data-en="TAP TO OPEN">ખોલવા માટે ટૅપ કરો</span> ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================
+       MAIN SCROLLABLE INVITATION
+       ================================================= -->
+  <main class="invite-shell">
+
+    <!-- 1. HERO SECTION (NIGHT) -->
+    <section id="hero" class="night">
+      <div class="sunburst"></div>
+      <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#e8c368" stroke-width="0.9">
+        <circle cx="100" cy="100" r="90" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72"/>
+        <circle cx="100" cy="100" r="52" stroke-dasharray="2 3"/>
+        <path d="M100 10 L114 58 L164 36 L142 86 L190 100 L142 114 L164 164 L114 142 L100 190 L86 142 L36 164 L58 114 L10 100 L58 86 L36 36 L86 58 Z"/>
+      </svg>
+
+      <div class="hero-invoke" data-gu="।। જય શ્રી સ્વામિનારાયણ ।। &nbsp; • &nbsp; ।। શ્રી વેરાઈ માતાજી ।।" data-en="|| Jay Shri Swaminarayan || &nbsp; • &nbsp; || Shri Verai Mataji ||">
+        ।। જય શ્રી સ્વામિનારાયણ ।। &nbsp; • &nbsp; ।। શ્રી વેરાઈ માતાજી ।।
+      </div>
+
+      <!-- Custom Bansuri + Peacock Feather SVG -->
+      <div class="bansuri-wrap">
+        <svg viewBox="0 0 260 88" fill="none">
+          <!-- Peacock Feather -->
+          <path d="M150 48 C178 12, 222 8, 236 22 C242 30, 226 52, 185 52 Z" fill="#1e7d57" opacity="0.95"/>
+          <ellipse cx="212" cy="28" rx="16" ry="11" transform="rotate(-12 212 28)" fill="#e8c368"/>
+          <ellipse cx="214" cy="28" rx="10" ry="7" transform="rotate(-12 214 28)" fill="#18548c"/>
+          <ellipse cx="215" cy="28" rx="5" ry="4" transform="rotate(-12 215 28)" fill="#14030a"/>
+          <!-- Flute body -->
+          <rect x="24" y="46" width="212" height="12" rx="6" fill="url(#fluteGrad)" stroke="#fff3c4" stroke-width="0.9"/>
+          <circle cx="80" cy="52" r="2.2" fill="#360715"/>
+          <circle cx="102" cy="52" r="2.2" fill="#360715"/>
+          <circle cx="124" cy="52" r="2.2" fill="#360715"/>
+          <circle cx="146" cy="52" r="2.2" fill="#360715"/>
+          <circle cx="168" cy="52" r="2.2" fill="#360715"/>
+          <circle cx="190" cy="52" r="2.2" fill="#360715"/>
+          <!-- Red Tassels -->
+          <path d="M54 58 Q46 74 38 82" stroke="#d9385a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M54 58 Q58 75 66 83" stroke="#d9385a" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="38" cy="82" r="3" fill="#e8c368"/>
+          <circle cx="66" cy="83" r="3" fill="#e8c368"/>
+          <defs>
+            <linearGradient id="fluteGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7df94"/>
+              <stop offset="50%" stop-color="#d49e35"/>
+              <stop offset="100%" stop-color="#8c5f14"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="hero-together" data-gu="અમારા પરિવારના આશીર્વાદ સાથે" data-en="TOGETHER WITH THEIR FAMILIES">
+        અમારા પરિવારના આશીર્વાદ સાથે
+      </div>
+
+      <h1 class="couple-name" data-gu="ચિ. પાર્થ" data-en="Parth">ચિ. પાર્થ</h1>
+      <p class="parent-line"
+         data-gu="શ્રી નરેન્દ્રભાઈ રમેશભાઈ અમીન<br>તથા અ.સૌ. હિનાબેન નરેન્દ્રભાઈ અમીનના સુપુત્ર"
+         data-en="Son of Shri Narendrabhai Rameshbhai Amin<br>&amp; A.Sau. Hinaben Narendrabhai Amin">
+        શ્રી નરેન્દ્રભાઈ રમેશભાઈ અમીન<br>તથા અ.સૌ. હિનાબેન નરેન્દ્રભાઈ અમીનના સુપુત્ર
+      </p>
+
+      <div class="couple-amp">&amp;</div>
+
+      <h1 class="couple-name" data-gu="ચિ. તન્વી" data-en="Tanvi">ચિ. તન્વી</h1>
+      <p class="parent-line"
+         data-gu="શ્રી દિપકભાઈ પરસોતમદાસ પટેલ (શાખે કલિયા)<br>તથા અ.સૌ. જ્યોત્સનાબેનની સુપુત્રી"
+         data-en="Daughter of Shri Dipakbhai Parsotamdas Patel<br>&amp; A.Sau. Jyotsnaben (Devinapura / Ahmedabad)">
+        શ્રી દિપકભાઈ પરસોતમદાસ પટેલ (શાખે કલિયા)<br>તથા અ.સૌ. જ્યોત્સનાબેનની સુપુત્રી
+      </p>
+
+      <div class="hero-date-pill" data-gu="૨૮ &amp; ૨૯ જાન્યુઆરી ૨૦૨૭" data-en="28 &amp; 29 JANUARY 2027">
+        ૨૮ &amp; ૨૯ જાન્યુઆરી ૨૦૨૭
+      </div>
+
+      <div class="scroll-hint" data-gu="↓ નીચે સ્ક્રોલ કરો ↓" data-en="↓ SCROLL DOWN ↓">↓ નીચે સ્ક્રોલ કરો ↓</div>
+    </section>
+
+    <!-- 2. SAVE THE DATE, SCRATCH CARD & COUNTDOWN (IVORY) -->
+    <section id="date" class="ivory">
+      <svg class="toran" viewBox="0 0 460 46" preserveAspectRatio="none">
+        <path d="M0 4 Q58 38 115 4 Q172 38 230 4 Q288 38 345 4 Q402 38 460 4" fill="none" stroke="#1e6b43" stroke-width="5"/>
+        <circle cx="58" cy="24" r="6.5" fill="#f28c18"/><circle cx="115" cy="9" r="5" fill="#e63946"/>
+        <circle cx="172" cy="24" r="6.5" fill="#f7b500"/><circle cx="230" cy="9" r="6" fill="#e63946"/>
+        <circle cx="288" cy="24" r="6.5" fill="#f7b500"/><circle cx="345" cy="9" r="5" fill="#e63946"/>
+        <circle cx="402" cy="24" r="6.5" fill="#f28c18"/>
+      </svg>
+
+      <div class="reveal">
+        <div class="eyebrow" data-gu="શુભ મુહૂર્ત" data-en="AUSPICIOUS MUHURAT">શુભ મુહૂર્ત</div>
+        <h2 class="sec-title" data-gu="તારીખ યાદ રાખશો" data-en="Save the Date">તારીખ યાદ રાખશો</h2>
+
+        <!-- Scratch Card -->
+        <div class="scratch-arch" id="scratch-box">
+          <div class="sc-day" data-gu="શુક્રવાર" data-en="FRIDAY">શુક્રવાર</div>
+          <div class="sc-num">29</div>
+          <div class="sc-month" data-gu="જાન્યુઆરી ૨૦૨૭" data-en="January 2027">જાન્યુઆરી ૨૦૨૭</div>
+          <div class="sc-detail"
+               data-gu="જાન પ્રસ્થાન: બપોરે ૧૨:૦૦ કલાકે<br>બ્લિસ રિસોર્ટ, મોટીદાઉ, મહેસાણા"
+               data-en="Jaan Prasthan: 12:00 PM IST<br>Bliss Resort, Motidau, Mehsana">
+            જાન પ્રસ્થાન: બપોરે ૧૨:૦૦ કલાકે<br>બ્લિસ રિસોર્ટ, મોટીદાઉ, મહેસાણા
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button id="reveal-btn" class="reveal-link" type="button"
+                data-gu="અથવા તારીખ જોવા અહીં ટૅપ કરો"
+                data-en="Or tap here to reveal">
+          અથવા તારીખ જોવા અહીં ટૅપ કરો
+        </button>
+
+        <!-- Live Countdown Timer -->
+        <div class="countdown-label" data-gu="શુભ લગ્ન સુધી બાકી સમય" data-en="COUNTDOWN TO SHUBH VIVAH">
+          શુભ લગ્ન સુધી બાકી સમય
+        </div>
+        <div class="countdown-grid" id="countdown">
+          <div class="cd-tile"><span class="cd-num" id="cd-days">--</span><span class="cd-unit" data-gu="દિવસ" data-en="DAYS">દિવસ</span></div>
+          <div class="cd-tile"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit" data-gu="કલાક" data-en="HOURS">કલાક</span></div>
+          <div class="cd-tile"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit" data-gu="મિનિટ" data-en="MINS">મિનિટ</span></div>
+          <div class="cd-tile"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit" data-gu="સેકન્ડ" data-en="SECS">સેકન્ડ</span></div>
+        </div>
+
+        <button id="cal-btn" class="btn-wine" type="button">
+          📅 <span data-gu="કેલેન્ડરમાં ઉમેરો" data-en="ADD TO CALENDAR">કેલેન્ડરમાં ઉમેરો</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HETNA TEDA (NIGHT) -->
+    <section class="night">
+      <div class="hetna-card reveal">
+        <div class="hetna-inner">
+          <div class="eyebrow" data-gu="સ્નેહભર્યું આમંત્રણ" data-en="A LOVING INVITATION">સ્નેહભર્યું આમંત્રણ</div>
+          <h2 class="sec-title" data-gu="હેતના તેડા" data-en="Hetna Teda">હેતના તેડા</h2>
+          <p class="hetna-text"
+             data-gu="પ્રતિશ્રી ચોરંદા (હાલ વડોદરા) થી લી. <strong>રમેશભાઈ મનુભાઈ અમીન</strong> તથા <strong>અ.સૌ. ભાનુમતીબેન રમેશભાઈ અમીન</strong>ના જય સ્વામિનારાયણ વાંચશોજી.<br><br>સહર્ષ જણાવવાનું કે પરમ કૃપાળુ ભગવાન શ્રી સ્વામિનારાયણની અસીમ કૃપાથી અમારા સુપુત્ર શ્રી નરેન્દ્રભાઈ રમેશભાઈ અમીન તથા અ. સૌ. હિનાબેન નરેન્દ્રભાઈ અમીનના સુપુત્ર <strong>ચિ. પાર્થ</strong>ના શુભ લગ્ન ગામ દેવીનાપુરા (હાલ અમદાવાદ) નિવાસી <strong>ચિ. તન્વી</strong> સાથે સંવત ૨૦૮૩ના પોષ વદ-૮ને શુક્રવાર તા. ૨૯-૦૧-૨૦૨૭ના રોજ નિર્ધારેલ છે. આ શુભ પ્રસંગે નવદંપતિને આશિષ આપવા સહકુટુંબ પધારવા ભાવભર્યું આમંત્રણ છે."
+             data-en="With the divine blessings of Lord Swaminarayan, <strong>Shri Rameshbhai Manubhai Amin</strong> &amp; <strong>A.Sau. Bhanumatiben Rameshbhai Amin</strong> (Choranda / Vadodara) cordially invite you with family to bless their grandson <strong>Chi. Parth</strong> (son of Shri Narendrabhai Rameshbhai Amin &amp; A.Sau. Hinaben Narendrabhai Amin) &amp; <strong>Chi. Tanvi</strong> on Friday, 29 January 2027 (Samvat 2083, Posh Vad-8).">
+            પ્રતિશ્રી ચોરંદા (હાલ વડોદરા) થી લી. <strong>રમેશભાઈ મનુભાઈ અમીન</strong> તથા <strong>અ.સૌ. ભાનુમતીબેન રમેશભાઈ અમીન</strong>ના જય સ્વામિનારાયણ વાંચશોજી.<br><br>સહર્ષ જણાવવાનું કે પરમ કૃપાળુ ભગવાન શ્રી સ્વામિનારાયણની અસીમ કૃપાથી અમારા સુપુત્ર શ્રી નરેન્દ્રભાઈ રમેશભાઈ અમીન તથા અ. સૌ. હિનાબેન નરેન્દ્રભાઈ અમીનના સુપુત્ર <strong>ચિ. પાર્થ</strong>ના શુભ લગ્ન ગામ દેવીનાપુરા (હાલ અમદાવાદ) નિવાસી <strong>ચિ. તન્વી</strong> સાથે સંવત ૨૦૮૩ના પોષ વદ-૮ને શુક્રવાર તા. ૨૯-૦૧-૨૦૨૭ના રોજ નિર્ધારેલ છે. આ શુભ પ્રસંગે નવદંપતિને આશિષ આપવા સહકુટુંબ પધારવા ભાવભર્યું આમંત્રણ છે.
+          </p>
+          <div class="hetna-sign">🙏</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVENTS SCHEDULE (IVORY) -->
+    <section id="events" class="ivory">
+      <svg class="toran" viewBox="0 0 460 46" preserveAspectRatio="none">
+        <path d="M0 4 Q58 38 115 4 Q172 38 230 4 Q288 38 345 4 Q402 38 460 4" fill="none" stroke="#1e6b43" stroke-width="5"/>
+        <circle cx="58" cy="24" r="6.5" fill="#f7b500"/><circle cx="115" cy="9" r="5" fill="#e63946"/>
+        <circle cx="172" cy="24" r="6.5" fill="#f28c18"/><circle cx="230" cy="9" r="6" fill="#e63946"/>
+        <circle cx="288" cy="24" r="6.5" fill="#f28c18"/><circle cx="345" cy="9" r="5" fill="#e63946"/>
+        <circle cx="402" cy="24" r="6.5" fill="#f7b500"/>
+      </svg>
+
+      <div class="eyebrow" data-gu="બે દિવસનો આનંદોત્સવ" data-en="TWO DAYS OF JOY">બે દિવસનો આનંદોત્સવ</div>
+      <h2 class="sec-title" data-gu="માંગલિક પ્રસંગો" data-en="Auspicious Occasions">માંગલિક પ્રસંગો</h2>
+
+      <div class="day-tabs">
+        <button class="day-tab active" data-target="day1-anchor" type="button" data-gu="ગુરુ, ૨૮ જાન્યુ" data-en="Thu, 28 Jan">ગુરુ, ૨૮ જાન્યુ</button>
+        <button class="day-tab" data-target="day2-anchor" type="button" data-gu="શુક્ર, ૨૯ જાન્યુ" data-en="Fri, 29 Jan">શુક્ર, ૨૯ જાન્યુ</button>
+      </div>
+
+      <!-- DAY 1 -->
+      <div id="day1-anchor" class="day-header reveal">
+        <h3 data-gu="ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭" data-en="Thursday, 28 January 2027">ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭</h3>
+        <p data-gu="સંવત ૨૦૮૩ • પોષ વદ-૭" data-en="Samvat 2083 • Posh Vad-7">સંવત ૨૦૮૩ • પોષ વદ-૭</p>
+      </div>
+
+      <div class="timeline">
+        <article class="event-card reveal">
+          <div class="event-banner ev-maroon">
+            <span class="ev-icon">🪔</span>
+            <span class="ev-time-pill" data-gu="સવારે ૦૮:૩૦ કલાકે" data-en="8:30 AM">સવારે ૦૮:૩૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="માટલી" data-en="Matli">માટલી</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+            <a class="ev-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Utsav+Party+Plot+Manjalpur+Vadodara">📍 <span data-gu="રસ્તો જુઓ" data-en="GET DIRECTIONS">રસ્તો જુઓ</span></a>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-crimson">
+            <span class="ev-icon">🙏</span>
+            <span class="ev-time-pill" data-gu="સવારે ૦૯:૦૦ કલાકે" data-en="9:00 AM">સવારે ૦૯:૦૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="ગણેશ સ્થાપના" data-en="Ganesh Sthapana">ગણેશ સ્થાપના</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-purple">
+            <span class="ev-icon">🌺</span>
+            <span class="ev-time-pill" data-gu="સવારે ૦૯:૩૦ કલાકે" data-en="9:30 AM">સવારે ૦૯:૩૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="મંડપ મુહૂર્ત" data-en="Mandap Muhurat">મંડપ મુહૂર્ત</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-gold">
+            <span class="ev-icon">✨</span>
+            <span class="ev-time-pill" data-gu="સવારે ૧૦:૦૦ કલાકે" data-en="10:00 AM">સવારે ૧૦:૦૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="પિઠી" data-en="Pithi (Haldi)">પિઠી</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-amber">
+            <span class="ev-icon">🔥</span>
+            <span class="ev-time-pill" data-gu="બપોરે ૦૩:૦૦ કલાકે" data-en="3:00 PM">બપોરે ૦૩:૦૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="ગ્રહશાંતિ" data-en="Grahshanti">ગ્રહશાંતિ</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-green">
+            <span class="ev-icon">🍽️</span>
+            <span class="ev-time-pill" data-gu="સાંજે ૦૭:૦૦ કલાકે" data-en="7:00 PM">સાંજે ૦૭:૦૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="ભોજન સમારંભ" data-en="Bhojan Samarambh (Dinner)">ભોજન સમારંભ</h4>
+            <div class="event-venue" data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</div>
+            <div class="event-addr" data-gu="માંજલપુર, વડોદરા" data-en="Manjalpur, Vadodara">માંજલપુર, વડોદરા</div>
+            <a class="ev-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Utsav+Party+Plot+Manjalpur+Vadodara">📍 <span data-gu="રસ્તો જુઓ" data-en="GET DIRECTIONS">રસ્તો જુઓ</span></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="divider-strip">🥁 &nbsp; 💐 &nbsp; 🎺</div>
+
+      <!-- DAY 2 -->
+      <div id="day2-anchor" class="day-header reveal">
+        <h3 data-gu="શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭" data-en="Friday, 29 January 2027">શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭</h3>
+        <p data-gu="સંવત ૨૦૮૩ • પોષ વદ-૮" data-en="Samvat 2083 • Posh Vad-8">સંવત ૨૦૮૩ • પોષ વદ-૮</p>
+      </div>
+
+      <div class="timeline">
+        <article class="event-card reveal">
+          <div class="event-banner ev-teal">
+            <span class="ev-icon">🐎</span>
+            <span class="ev-time-pill" data-gu="બપોરે ૧૨:૦૦ કલાકે" data-en="12:00 PM">બપોરે ૧૨:૦૦ કલાકે</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="જાન પ્રસ્થાન" data-en="Jaan Prasthan">જાન પ્રસ્થાન</h4>
+            <div class="event-venue" data-gu="નિવાસ સ્થાનેથી પ્રસ્થાન" data-en="Departure from Residence">નિવાસ સ્થાનેથી પ્રસ્થાન</div>
+            <div class="event-addr"
+                 data-gu="એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર, વડોદરા-૩૯૦૦૧૧"
+                 data-en="A/303, Gajanan Heights, Near Darbar Chokdi, Manjalpur, Vadodara - 390011">
+              એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર, વડોદરા-૩૯૦૦૧૧
+            </div>
+            <a class="ev-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gajanan+Heights+Darbar+Chokdi+Manjalpur+Vadodara">📍 <span data-gu="રસ્તો જુઓ" data-en="GET DIRECTIONS">રસ્તો જુઓ</span></a>
+          </div>
+        </article>
+
+        <article class="event-card reveal">
+          <div class="event-banner ev-crimson">
+            <span class="ev-icon">💍</span>
+            <span class="ev-time-pill" data-gu="૨૯-૦૧-૨૦૨૭, શુક્રવાર" data-en="29 Jan 2027, Fri">૨૯-૦૧-૨૦૨૭, શુક્રવાર</span>
+          </div>
+          <div class="event-body">
+            <h4 data-gu="શુભ વિવાહ" data-en="Shubh Vivah">શુભ વિવાહ</h4>
+            <div class="event-venue" data-gu="બ્લિસ રિસોર્ટ (Bliss Resort)" data-en="Bliss Resort">બ્લિસ રિસોર્ટ (Bliss Resort)</div>
+            <div class="event-addr"
+                 data-gu="મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા"
+                 data-en="Mehsana-Unjha Highway Road, Motidau, Dist. Mehsana">
+              મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા
+            </div>
+            <a class="ev-dir-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bliss+Resort+Motidau+Mehsana+Unjha+Highway">📍 <span data-gu="રસ્તો જુઓ" data-en="GET DIRECTIONS">રસ્તો જુઓ</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. GRAND SHUBH VIVAH HIGHLIGHT (NIGHT) -->
+    <section id="vivah" class="night">
+      <div class="sunburst"></div>
+      <span class="sky-lantern" style="left:12%; bottom:0; animation-delay:0s;">🏮</span>
+      <span class="sky-lantern" style="left:78%; bottom:0; animation-delay:3.2s;">🏮</span>
+      <span class="sky-lantern" style="left:46%; bottom:0; animation-delay:6.4s;">🏮</span>
+
+      <div class="reveal" style="position:relative; z-index:2;">
+        <div class="eyebrow" data-gu="પાણીગ્રહણ સંસ્કાર" data-en="THE GRAND CELEBRATION">પાણીગ્રહણ સંસ્કાર</div>
+        <h2 class="sec-title" data-gu="શુભ વિવાહ" data-en="Shubh Vivah">શુભ વિવાહ</h2>
+
+        <!-- Line-art Mandap SVG -->
+        <svg class="mandap-svg" viewBox="0 0 200 130" fill="none" stroke="#e8c368" stroke-width="2">
+          <path d="M20 120 L180 120" stroke-width="2.5"/>
+          <path d="M35 120 L35 55 M165 120 L165 55 M62 120 L62 55 M138 120 L138 55"/>
+          <path d="M22 55 Q100 12 178 55 Z" fill="rgba(232,195,104,0.12)"/>
+          <path d="M40 55 Q100 28 160 55"/>
+          <circle cx="100" cy="18" r="5" fill="#e8c368"/>
+          <path d="M88 120 L112 120 L108 102 L92 102 Z" fill="rgba(255,140,40,0.4)"/>
+          <path d="M100 100 Q92 88 100 76 Q108 88 100 100 Z" fill="#ffb703" stroke="#fff3c4" stroke-width="1"/>
+        </svg>
+
+        <div class="diya-row" aria-hidden="true">
+          <span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span>
+          <span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span><span class="diya">🪔</span>
+        </div>
+
+        <div class="vivah-card">
+          <h3 data-gu="ચિ. પાર્થ &amp; ચિ. તન્વી" data-en="Parth &amp; Tanvi">ચિ. પાર્થ &amp; ચિ. તન્વી</h3>
+          <div class="vivah-meta"
+               data-gu="શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭<br>જાન પ્રસ્થાન: બપોરે ૧૨:૦૦ કલાકે<br><strong>બ્લિસ રિસોર્ટ (Bliss Resort)</strong><br>મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા"
+               data-en="Friday, 29 January 2027<br>Jaan Prasthan: 12:00 PM IST<br><strong>Bliss Resort</strong><br>Mehsana-Unjha Highway Road, Motidau, Dist. Mehsana">
+            શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭<br>જાન પ્રસ્થાન: બપોરે ૧૨:૦૦ કલાકે<br><strong>બ્લિસ રિસોર્ટ (Bliss Resort)</strong><br>મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા
+          </div>
+          <a class="btn-gold-shimmer" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bliss+Resort+Motidau+Mehsana+Unjha+Highway">
+            📍 <span data-gu="રસ્તો જુઓ" data-en="GET DIRECTIONS">રસ્તો જુઓ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAMILY DETAILS (IVORY) -->
+    <section id="family" class="ivory">
+      <svg class="toran" viewBox="0 0 460 46" preserveAspectRatio="none">
+        <path d="M0 4 Q58 38 115 4 Q172 38 230 4 Q288 38 345 4 Q402 38 460 4" fill="none" stroke="#1e6b43" stroke-width="5"/>
+        <circle cx="58" cy="24" r="6.5" fill="#f28c18"/><circle cx="115" cy="9" r="5" fill="#e63946"/>
+        <circle cx="172" cy="24" r="6.5" fill="#f7b500"/><circle cx="230" cy="9" r="6" fill="#e63946"/>
+        <circle cx="288" cy="24" r="6.5" fill="#f7b500"/><circle cx="345" cy="9" r="5" fill="#e63946"/>
+        <circle cx="402" cy="24" r="6.5" fill="#f28c18"/>
+      </svg>
+
+      <div class="eyebrow" data-gu="અમીન પરિવાર" data-en="THE AMIN FAMILY">અમીન પરિવાર</div>
+      <h2 class="sec-title" data-gu="સ્નેહીજનો" data-en="With Warm Regards">સ્નેહીજનો</h2>
+
+      <!-- Darshanabhilashi -->
+      <div class="family-block reveal">
+        <h3 data-gu="।। આપણા દર્શનાભિલાષી ।।" data-en="|| Darshanabhilashi ||">।। આપણા દર્શનાભિલાષી ।।</h3>
+        <div class="name-list">
+          <span>ગં.સ્વ. વિમળાબેન ઈન્દુભાઈ અમીન</span>
+          <span>સ્વ. રેણુકાબેન વિનુભાઈ અમીન</span>
+          <span>અ.સૌ. અનીતાબેન અશ્વિનભાઈ અમીન</span>
+          <span>અ.સૌ. કોકીલાબેન અનિલભાઈ અમીન</span>
+          <span>અ.સૌ. અસ્મીતાબેન હિતેશભાઈ અમીન</span>
+          <span>અ.સૌ. અંજુબેન યોગેશભાઈ અમીન</span>
+          <span>અ.સૌ. કિર્તીબેન કિરણભાઈ અમીન</span>
+          <span>અ.સૌ. નંદનીબેન જીગ્નેશભાઈ અમીન</span>
+          <span>કુમારી મેઘા કિરણભાઈ અમીન</span>
+        </div>
+      </div>
+
+      <!-- Snehadhin -->
+      <div class="family-block reveal">
+        <h3 data-gu=":: આપણા સ્નેહાધિન ::" data-en=":: Snehadhin ::">:: આપણા સ્નેહાધિન ::</h3>
+        <div class="name-list">
+          <span>સ્વ. વિનુભાઈ મનુભાઈ અમીન</span>
+          <span>અશ્વિનભાઈ મનુભાઈ અમીન</span>
+          <span>અનિલભાઈ ઈન્દુભાઈ અમીન</span>
+          <span>હિતેશભાઈ ઈન્દુભાઈ અમીન</span>
+          <span>યોગેશભાઈ અરવિંદભાઈ અમીન</span>
+          <span>કિરણભાઈ રમેશભાઈ અમીન</span>
+          <span>જીગ્નેશભાઈ અનિલભાઈ અમીન</span>
+          <span>શીવ હિતેશભાઈ અમીન</span>
+          <span>વ્રજ યોગેશભાઈ અમીન</span>
+          <span>પ્રિત નરેન્દ્રભાઈ અમીન</span>
+          <span>દેવ કિરણભાઈ અમીન</span>
+        </div>
+      </div>
+
+      <!-- Tahunko -->
+      <div class="tahunko-card reveal">
+        <h3 data-gu=": ટહુંકો :" data-en=": Tahunko :">: ટહુંકો :</h3>
+        <p class="tahunko-poem"
+           data-gu="“બાગ કેમ મહેંકે વસંત વગર, સૂર કેમ વાગે સીતાર વગર,<br>તમે છો અમારા મહેમાન, તો પ્રસંગ કેમ શોભે તમારા વગર,<br>તો અમારા વ્હાલા ભાઈ/કાકા/મામા લગ્નમાં જરૂર જરૂરથી પધારશો....”"
+           data-en="“How can a garden bloom without spring, or music play without a sitar? You are our cherished guests — please do come to celebrate the wedding!”">
+          “બાગ કેમ મહેંકે વસંત વગર, સૂર કેમ વાગે સીતાર વગર,<br>તમે છો અમારા મહેમાન, તો પ્રસંગ કેમ શોભે તમારા વગર,<br>તો અમારા વ્હાલા ભાઈ/કાકા/મામા લગ્નમાં જરૂર જરૂરથી પધારશો....”
+        </p>
+        <div class="tahunko-kids" data-gu="— દિપાંશી, રિદ્ધિ, પ્રિયાંશી" data-en="— Dipanshi, Riddhi, Priyanshi">— દિપાંશી, રિદ્ધિ, પ્રિયાંશી</div>
+      </div>
+    </section>
+
+    <!-- 7. VENUES (NIGHT) -->
+    <section id="venues" class="night">
+      <div class="eyebrow" data-gu="શુભ સ્થળો" data-en="FIND YOUR WAY">શુભ સ્થળો</div>
+      <h2 class="sec-title" data-gu="સરનામું" data-en="Venues">સરનામું</h2>
+
+      <div class="venue-card reveal">
+        <div class="venue-top">
+          <div class="venue-pin">📍</div>
+          <div class="venue-info">
+            <h4 data-gu="ઉત્સવ પાર્ટી પ્લોટ" data-en="Utsav Party Plot">ઉત્સવ પાર્ટી પ્લોટ</h4>
+            <p data-gu="માંજલપુર, વડોદરા (૨૮ જાન્યુઆરીના પ્રસંગો)" data-en="Manjalpur, Vadodara (28 Jan events)">માંજલપુર, વડોદરા (૨૮ જાન્યુઆરીના પ્રસંગો)</p>
+          </div>
+        </div>
+        <div class="venue-actions">
+          <a class="v-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Utsav+Party+Plot+Manjalpur+Vadodara" data-gu="રસ્તો જુઓ" data-en="DIRECTIONS">રસ્તો જુઓ</a>
+          <button class="v-btn outline copy-btn" type="button" data-copy="Utsav Party Plot, Manjalpur, Vadodara" data-gu="કોપી કરો" data-en="COPY ADDRESS">કોપી કરો</button>
+        </div>
+      </div>
+
+      <div class="venue-card reveal">
+        <div class="venue-top">
+          <div class="venue-pin">💍</div>
+          <div class="venue-info">
+            <h4 data-gu="બ્લિસ રિસોર્ટ (Bliss Resort)" data-en="Bliss Resort">બ્લિસ રિસોર્ટ (Bliss Resort)</h4>
+            <p data-gu="મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા (શુભ વિવાહ)" data-en="Mehsana-Unjha Highway Road, Motidau, Dist. Mehsana (Shubh Vivah)">મહેસાણા-ઊંઝા હાઈવે રોડ, મોટીદાઉ, જી. મહેસાણા (શુભ વિવાહ)</p>
+          </div>
+        </div>
+        <div class="venue-actions">
+          <a class="v-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bliss+Resort+Motidau+Mehsana+Unjha+Highway" data-gu="રસ્તો જુઓ" data-en="DIRECTIONS">રસ્તો જુઓ</a>
+          <button class="v-btn outline copy-btn" type="button" data-copy="Bliss Resort, Mehsana-Unjha Highway Road, Motidau, Dist. Mehsana" data-gu="કોપી કરો" data-en="COPY ADDRESS">કોપી કરો</button>
+        </div>
+      </div>
+
+      <div class="venue-card reveal">
+        <div class="venue-top">
+          <div class="venue-pin">🏠</div>
+          <div class="venue-info">
+            <h4 data-gu="અમારું નિવાસ સ્થાન" data-en="Our Residence">અમારું નિવાસ સ્થાન</h4>
+            <p data-gu="એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર, વડોદરા-૩૯૦૦૧૧" data-en="A/303, Gajanan Heights, Near Darbar Chokdi, Manjalpur, Vadodara - 390011">એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર, વડોદરા-૩૯૦૦૧૧</p>
+          </div>
+        </div>
+        <div class="venue-actions">
+          <a class="v-btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gajanan+Heights+Darbar+Chokdi+Manjalpur+Vadodara" data-gu="રસ્તો જુઓ" data-en="DIRECTIONS">રસ્તો જુઓ</a>
+          <button class="v-btn outline copy-btn" type="button" data-copy="A/303, Gajanan Heights, Near Darbar Chokdi, Manjalpur, Vadodara - 390011" data-gu="કોપી કરો" data-en="COPY ADDRESS">કોપી કરો</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINALE & BLESSINGS (NIGHT) -->
+    <section id="finale" class="night">
+      <div class="sunburst"></div>
+      <div class="reveal" style="position:relative; z-index:2;">
+        <div class="eyebrow" data-gu="-: નિમંત્રક :-" data-en="WITH LOVE"> -: નિમંત્રક :- </div>
+        <h2 class="sec-title" data-gu="આપ સૌનું હાર્દિક સ્વાગત છે" data-en="We Can't Wait to Celebrate">આપ સૌનું હાર્દિક સ્વાગત છે</h2>
+
+        <div class="hosts-box">
+          <strong>શ્રી રમેશભાઈ મનુભાઈ અમીન</strong><br>
+          <strong>શ્રી નરેન્દ્રભાઈ રમેશભાઈ અમીન</strong><br>
+          <strong>શ્રી કિરણભાઈ રમેશભાઈ અમીન</strong><br>
+          <span style="font-size:12.5px; color:var(--blush);" data-gu="એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર-વડોદરા-૩૯૦૦૧૧" data-en="A/303, Gajanan Heights, Near Darbar Chokdi, Manjalpur, Vadodara-390011">
+            એ/૩૦૩, ગજાનંદ હાઈટ્સ, દરબાર ચોકડી પાસે, માંજલપુર-વડોદરા-૩૯૦૦૧૧
+          </span>
+          <div class="phone-links" style="margin-top:8px;">
+            📞 <a href="tel:9327174332">93271 74332</a> • <a href="tel:9898332231">98983 32231</a>
+          </div>
+        </div>
+
+        <button id="btn-bless" class="btn-gold-shimmer" type="button">
+          🌸 <span data-gu="શુભ આશીર્વાદ વરસાવો" data-en="SHOWER YOUR BLESSINGS">શુભ આશીર્વાદ વરસાવો</span>
+        </button>
+
+        <div class="footer-credit" data-gu="ચિ. પાર્થ &amp; ચિ. તન્વી • શુભ વિવાહ ૨૦૨૭" data-en="Parth &amp; Tanvi • Shubh Vivah 2027">
+          ચિ. પાર્થ &amp; ચિ. તન્વી • શુભ વિવાહ ૨૦૨૭
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const gate = document.getElementById('gate');
+      const openBtn = document.getElementById('open-btn');
+      const gateSeal = document.getElementById('gate-seal');
+      const musicBtn = document.getElementById('music-btn');
+      const nowPlaying = document.getElementById('now-playing');
+      const autoplayBtn = document.getElementById('autoplay-btn');
+      const autoplayIcon = document.getElementById('autoplay-icon');
+      const progressBar = document.getElementById('progress');
+      const toast = document.getElementById('toast');
+      const btnGu = document.getElementById('btn-gu');
+      const btnEn = document.getElementById('btn-en');
+
+      let currentLang = 'gu';
+      let isPlayingMusic = false;
+      let autoScrolling = false;
+      let autoScrollRaf = null;
+
+      /* ---------- Toast ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      /* ---------- Language Switch ---------- */
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.body.classList.toggle('lang-gu', lang === 'gu');
+        document.body.classList.toggle('lang-en', lang === 'en');
+        btnGu.classList.toggle('active', lang === 'gu');
+        btnEn.classList.toggle('active', lang === 'en');
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-gu][data-en]').forEach((el) => {
+          el.innerHTML = lang === 'gu' ? el.getAttribute('data-gu') : el.getAttribute('data-en');
+        });
+        if (!scratchDone) drawScratchFoil();
+      }
+      btnGu.addEventListener('click', () => setLanguage('gu'));
+      btnEn.addEventListener('click', () => setLanguage('en'));
+
+      /* ---------- Background Music: "Aaj Sajeya" (Native HTML5 Audio) ---------- */
+      const bgAudio = document.getElementById('bg-audio');
+      // Optional: if you host a full MP3 file alongside this HTML (e.g. on GitHub Pages),
+      // set CUSTOM_SONG_URL = 'aaj-sajeya.mp3'
+      const CUSTOM_SONG_URL = '';
+      let audioReady = false;
+      let pendingPlay = false;
+      let audioLoadFailed = false;
+      let searchAttempted = false;
+
+      function playNativeAudio() {
+        if (!bgAudio || !bgAudio.src) return;
+        bgAudio.volume = 0.85;
+        const playPromise = bgAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              nowPlaying.classList.add('visible');
+            })
+            .catch(() => {
+              // If browser blocks play before gesture, allow next tap on music button
+              isPlayingMusic = false;
+              musicBtn.classList.add('muted');
+              musicBtn.textContent = '♪';
+              nowPlaying.classList.remove('visible');
+              showToast(currentLang === 'gu' ? 'ગીત ચલાવવા ♪ બટન ટૅપ કરો' : 'Tap ♪ button to play song');
+            });
+        }
+      }
+
+      function setAudioSource(url) {
+        if (!url || audioReady) return;
+        audioReady = true;
+        audioLoadFailed = false;
+        bgAudio.src = url;
+        bgAudio.load();
+        if (pendingPlay && isPlayingMusic) {
+          pendingPlay = false;
+          playNativeAudio();
+        }
+      }
+
+      function injectJsonp(url, onError) {
+        const s = document.createElement('script');
+        s.src = url;
+        s.async = true;
+        s.onerror = () => {
+          s.remove();
+          if (typeof onError === 'function') onError();
+        };
+        s.onload = () => setTimeout(() => s.remove(), 1000);
+        document.head.appendChild(s);
+      }
+
+      function loadViaSearch() {
+        if (searchAttempted || audioReady) {
+          if (!audioReady) audioLoadFailed = true;
+          return;
+        }
+        searchAttempted = true;
+        injectJsonp(
+          'https://itunes.apple.com/search?term=Aaj+Sajeya+Goldie+Sohel&media=music&entity=song&limit=5&callback=__onAajSajeyaSearch',
+          () => {
+            audioLoadFailed = true;
+            if (pendingPlay && isPlayingMusic) {
+              stopMusic();
+              showToast(currentLang === 'gu' ? 'ગીત લોડ થઈ શક્યું નથી' : 'Could not load song');
+            }
+          }
+        );
+      }
+
+      window.__onAajSajeyaLookup = function (data) {
+        const track = data && Array.isArray(data.results)
+          ? data.results.find((r) => r && r.previewUrl)
+          : null;
+        if (track && track.previewUrl) {
+          setAudioSource(track.previewUrl);
+        } else {
+          loadViaSearch();
+        }
+      };
+
+      window.__onAajSajeyaSearch = function (data) {
+        const track = data && Array.isArray(data.results)
+          ? data.results.find((r) => r && r.previewUrl)
+          : null;
+        if (track && track.previewUrl) {
+          setAudioSource(track.previewUrl);
+        } else {
+          audioLoadFailed = true;
+          if (pendingPlay && isPlayingMusic) {
+            stopMusic();
+            showToast(currentLang === 'gu' ? 'ગીત લોડ થઈ શક્યું નથી' : 'Could not load song');
+          }
+        }
+      };
+
+      // Preload "Aaj Sajeya" immediately so it starts instantly when the gate opens
+      if (CUSTOM_SONG_URL) {
+        setAudioSource(CUSTOM_SONG_URL);
+      } else {
+        injectJsonp(
+          'https://itunes.apple.com/lookup?id=1560351996&callback=__onAajSajeyaLookup',
+          loadViaSearch
+        );
+      }
+
+      function startMusic() {
+        isPlayingMusic = true;
+        musicBtn.classList.remove('muted');
+        musicBtn.textContent = '⏸';
+        nowPlaying.classList.add('visible');
+
+        if (audioReady) {
+          showToast(currentLang === 'gu' ? '♪ આજ સજેયા — ગોલ્ડી સોહેલ' : '♪ Playing: Aaj Sajeya');
+          playNativeAudio();
+        } else {
+          pendingPlay = true;
+          showToast(currentLang === 'gu' ? '♪ આજ સજેયા લોડ થઈ રહ્યું છે...' : '♪ Loading Aaj Sajeya...');
+          if (audioLoadFailed) {
+            searchAttempted = false;
+            audioLoadFailed = false;
+            loadViaSearch();
+          }
+        }
+      }
+
+      function stopMusic() {
+        isPlayingMusic = false;
+        pendingPlay = false;
+        musicBtn.classList.add('muted');
+        musicBtn.textContent = '♪';
+        nowPlaying.classList.remove('visible');
+        if (bgAudio) {
+          try { bgAudio.pause(); } catch (e) {}
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlayingMusic) stopMusic(); else startMusic();
+      });
+
+      /* ---------- Gate Open ---------- */
+      function openGate() {
+        if (gate.classList.contains('open')) return;
+        gate.classList.add('open');
+        document.body.classList.remove('locked');
+        burstSparkles(window.innerWidth / 2, window.innerHeight / 2, 65);
+        startMusic();
+        setTimeout(initReveal, 250);
+      }
+      openBtn.addEventListener('click', openGate);
+      gateSeal.addEventListener('click', openGate);
+
+      /* ---------- Auto-Play "Video Mode" Smooth Scroll ---------- */
+      function stopAutoPlay() {
+        autoScrolling = false;
+        autoplayBtn.classList.remove('playing');
+        autoplayIcon.textContent = '▶';
+        if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+      }
+      function stepAutoScroll() {
+        if (!autoScrolling) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoPlay();
+          burstFireworks(window.innerWidth / 2, window.innerHeight * 0.35);
+          showToast(currentLang === 'gu' ? '🎉 શુભ વિવાહ નિમંત્રણ પૂર્ણ થયું!' : '🎉 End of invitation!');
+          return;
+        }
+        window.scrollBy(0, 1.35);
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+      autoplayBtn.addEventListener('click', () => {
+        if (gate && !gate.classList.contains('open')) openGate();
+        if (autoScrolling) {
+          stopAutoPlay();
+        } else {
+          autoScrolling = true;
+          autoplayBtn.classList.add('playing');
+          autoplayIcon.textContent = '⏸';
+          if (!isPlayingMusic) startMusic();
+          stepAutoScroll();
+        }
+      });
+      ['wheel', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, () => { if (autoScrolling) stopAutoPlay(); }, { passive: true });
+      });
+
+      /* ---------- Scroll Progress & Reveal ---------- */
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      function initReveal() {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) en.target.classList.add('show');
+          });
+        }, { threshold: 0.14 });
+        document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+      }
+
+      /* ---------- Day Switcher Tabs ---------- */
+      document.querySelectorAll('.day-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.day-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const target = document.getElementById(tab.dataset.target);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      /* ---------- Countdown Timer (Target: 29 Jan 2027, 12:00 PM IST) ---------- */
+      const targetDate = new Date('2027-01-29T12:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = String(d).padStart(2, '0');
+        cdHours.textContent = String(h).padStart(2, '0');
+        cdMins.textContent = String(m).padStart(2, '0');
+        cdSecs.textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ---------- Scratch Card ---------- */
+      const scCanvas = document.getElementById('scratch-canvas');
+      const scBox = document.getElementById('scratch-box');
+      const revealBtn = document.getElementById('reveal-btn');
+      const scCtx = scCanvas.getContext('2d');
+      let scratchDone = false;
+      let isDrawing = false;
+
+      function drawScratchFoil() {
+        const rect = scBox.getBoundingClientRect();
+        scCanvas.width = rect.width || 264;
+        scCanvas.height = rect.height || 290;
+        const grad = scCtx.createLinearGradient(0, 0, scCanvas.width, scCanvas.height);
+        grad.addColorStop(0, '#c89b3c');
+        grad.addColorStop(0.35, '#f2d37b');
+        grad.addColorStop(0.55, '#fff0b8');
+        grad.addColorStop(0.8, '#d4a33b');
+        grad.addColorStop(1, '#9d7120');
+        scCtx.globalCompositeOperation = 'source-over';
+        scCtx.fillStyle = grad;
+        scCtx.fillRect(0, 0, scCanvas.width, scCanvas.height);
+        for (let i = 0; i < 420; i++) {
+          scCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(90,15,36,0.12)';
+          scCtx.fillRect(Math.random() * scCanvas.width, Math.random() * scCanvas.height, 2, 2);
+        }
+        scCtx.fillStyle = '#420819';
+        scCtx.textAlign = 'center';
+        scCtx.font = 'bold 17px "Noto Serif Gujarati", "Cormorant Garamond", serif';
+        scCtx.fillText(currentLang === 'gu' ? '✨ અહીં સ્ક્રેચ કરો ✨' : '✨ Scratch Here ✨', scCanvas.width / 2, scCanvas.height / 2 - 8);
+        scCtx.font = '600 12px "Montserrat", "Noto Serif Gujarati", sans-serif';
+        scCtx.fillText(currentLang === 'gu' ? 'લગ્ન તારીખ જોવા માટે' : 'to reveal our wedding date', scCanvas.width / 2, scCanvas.height / 2 + 18);
+      }
+
+      function revealScratch() {
+        if (scratchDone) return;
+        scratchDone = true;
+        scCanvas.classList.add('revealed');
+        revealBtn.style.display = 'none';
+        const r = scBox.getBoundingClientRect();
+        burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 42);
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (scratchDone) return;
+        const rect = scCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        scCtx.globalCompositeOperation = 'destination-out';
+        scCtx.beginPath();
+        scCtx.arc(x, y, 24, 0, Math.PI * 2);
+        scCtx.fill();
+
+        const data = scCtx.getImageData(0, 0, scCanvas.width, scCanvas.height).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          if (data[i] === 0) cleared++;
+        }
+        if (cleared / (data.length / 64) > 0.42) revealScratch();
+      }
+
+      scCanvas.addEventListener('pointerdown', (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointermove', (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', () => { isDrawing = false; });
+      revealBtn.addEventListener('click', revealScratch);
+      drawScratchFoil();
+
+      /* ---------- Add to Calendar (.ics download) ---------- */
+      document.getElementById('cal-btn').addEventListener('click', () => {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//ParthWedsTanvi//WeddingInvite//EN',
+          'BEGIN:VEVENT',
+          'UID:parth-tanvi-vivah-2027@invite',
+          'DTSTART:20270129T063000Z',
+          'DTEND:20270129T153000Z',
+          'SUMMARY:Parth weds Tanvi - Shubh Vivah',
+          'DESCRIPTION:Jaan Prasthan at 12:00 PM from A/303 Gajanan Heights, Manjalpur, Vadodara to Bliss Resort, Motidau, Mehsana.',
+          'LOCATION:Bliss Resort, Mehsana-Unjha Highway Road, Motidau, Dist. Mehsana',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Parth-weds-Tanvi-Wedding.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(currentLang === 'gu' ? 'કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ!' : 'Calendar event saved!');
+      });
+
+      /* ---------- Copy Address ---------- */
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast(currentLang === 'gu' ? 'સરનામું કોપી થયું!' : 'Address copied!');
+            }).catch(() => fallbackCopy(text));
+          } else {
+            fallbackCopy(text);
+          }
+        });
+      });
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        showToast(currentLang === 'gu' ? 'સરનામું કોપી થયું!' : 'Address copied!');
+      }
+
+      /* ---------- Petals, Sparkles & Fireworks Canvases ---------- */
+      const fx = document.getElementById('fx');
+      const fctx = fx.getContext('2d');
+      const gd = document.getElementById('gold');
+      const gctx = gd.getContext('2d');
+
+      function resizeCanvases() {
+        fx.width = gd.width = window.innerWidth;
+        fx.height = gd.height = window.innerHeight;
+      }
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+
+      const petals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 4 + Math.random() * 5,
+        vy: 0.7 + Math.random() * 1.1,
+        vx: -0.4 + Math.random() * 0.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.02 + Math.random() * 0.04,
+        color: Math.random() > 0.45 ? 'rgba(255, 165, 185, 0.72)' : 'rgba(247, 175, 55, 0.7)'
+      }));
+      const sparks = [];
+      const fwParticles = [];
+
+      function burstSparkles(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.5 + Math.random() * 5.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.8,
+            life: 1,
+            r: 2 + Math.random() * 3.5,
+            color: Math.random() > 0.3 ? '#f5df9c' : '#ff9eb8'
+          });
+        }
+      }
+
+      function burstFireworks(x, y) {
+        const colors = ['#e8c368', '#ff9bb5', '#fff3c4', '#ff7b54'];
+        for (let i = 0; i < 48; i++) {
+          const ang = (Math.PI * 2 * i) / 48;
+          const spd = 2 + Math.random() * 4;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      document.getElementById('btn-bless').addEventListener('click', () => {
+        burstFireworks(window.innerWidth * 0.3, window.innerHeight * 0.32);
+        burstFireworks(window.innerWidth * 0.7, window.innerHeight * 0.28);
+        burstSparkles(window.innerWidth / 2, window.innerHeight * 0.65, 55);
+        showToast(currentLang === 'gu' ? '🌸 આપના શુભ આશીર્વાદ બદલ ખૂબ ખૂબ આભાર!' : '🌸 Thank you for your blessings!');
+      });
+
+      function animate() {
+        fctx.clearRect(0, 0, fx.width, fx.height);
+        petals.forEach((p) => {
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > fx.height + 15) { p.y = -15; p.x = Math.random() * fx.width; }
+          fctx.save();
+          fctx.translate(p.x, p.y);
+          fctx.rotate(p.rot);
+          fctx.fillStyle = p.color;
+          fctx.beginPath();
+          fctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.restore();
+        });
+
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const fp = fwParticles[i];
+          fp.x += fp.vx;
+          fp.y += fp.vy;
+          fp.vy += 0.05;
+          fp.life -= 0.018;
+          if (fp.life <= 0) { fwParticles.splice(i, 1); continue; }
+          fctx.globalAlpha = fp.life;
+          fctx.fillStyle = fp.color;
+          fctx.beginPath();
+          fctx.arc(fp.x, fp.y, 2.5, 0, Math.PI * 2);
+          fctx.fill();
+          fctx.globalAlpha = 1;
+        }
+
+        gctx.clearRect(0, 0, gd.width, gd.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.07;
+          s.life -= 0.02;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          gctx.globalAlpha = s.life;
+          gctx.fillStyle = s.color;
+          gctx.beginPath();
+          gctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          gctx.fill();
+          gctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>
